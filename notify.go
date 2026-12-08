@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"log/slog"
 	"net/http"
 	"strings"
 )
@@ -27,6 +28,8 @@ func notify(topic, message, priority, title string, tags []string) error {
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("sending notification: %s", resp.Status)
 	}
+
+	slog.Info("sent notification to ntfy.sh", "topic", topic, "message", message, "priority", priority, "title", title)
 
 	return nil
 }
