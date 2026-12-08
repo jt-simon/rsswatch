@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/xml"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"sync"
 	"time"
@@ -27,6 +28,7 @@ type result struct {
 var client = &http.Client{Timeout: 10 * time.Second}
 
 func fetchAll(urls []string) []result {
+	slog.Info("fetching all feeds")
 	results := make([]result, len(urls))
 	var wg sync.WaitGroup
 
@@ -38,10 +40,12 @@ func fetchAll(urls []string) []result {
 	}
 
 	wg.Wait()
+	slog.Info("finished fetching feeds")
 	return results
 }
 
 func fetchFeed(url string) ([]Item, error) {
+	slog.Info("attempting to fetch feed url", "url", url)
 	resp, err := client.Get(url)
 	if err != nil {
 		return nil, fmt.Errorf("fetching %s: %w", url, err)
@@ -57,5 +61,6 @@ func fetchFeed(url string) ([]Item, error) {
 		return nil, fmt.Errorf("parsing %s: %w", url, err)
 	}
 
+	slog.Info("finished fetching feed url", "url", url)
 	return rss.Items, nil
 }
