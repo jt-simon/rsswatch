@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"path/filepath"
 )
 
 type Settings struct {
@@ -34,8 +35,28 @@ func loadSettings(path string) (Settings, error) {
 	return settings, nil
 }
 
+func getExeDir() (string, error) {
+	exe, err := os.Executable()
+	if err != nil {
+		return "", err
+	}
+
+	exe, err = filepath.EvalSymlinks(exe)
+	if err != nil {
+		return "", err
+	}
+
+	return filepath.Dir(exe), nil
+}
+
 func main() {
-	settings, err := loadSettings("settings.json")
+	exeDir, err := getExeDir()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "error finding executable directory: %w", err)
+		os.Exit(1)
+	}
+
+	settings, err := loadSettings(filepath.Join(exeDir, "settings.json"))
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
 		os.Exit(1)
