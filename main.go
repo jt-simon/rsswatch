@@ -10,6 +10,7 @@ type Settings struct {
 	Feeds     []string `json:"feeds"`
 	Rules     []Rule   `json:"rules"`
 	NtfyTopic string   `json:"ntfyTopic"`
+	NtfyTitle string   `json:"ntfyTitle"`
 }
 
 type Rule struct {
@@ -63,7 +64,7 @@ func main() {
 	if matchFound {
 		fmt.Println("A match was found.")
 
-		if err := notify(settings.NtfyTopic, "A match was found.", "max", []string{"rotating_light"}); err != nil {
+		if err := notify(settings.NtfyTopic, "A match was found.", "max", settings.NtfyTitle, []string{"rotating_light"}); err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
 		}

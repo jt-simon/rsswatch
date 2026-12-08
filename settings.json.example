@@ -1,5 +1,6 @@
 {
   "ntfyTopic": "example-ntfy-topic",
+  "ntfyTitle": "Notification Title",
   "feeds": [
     "https://www.theguardian.com/us-news/rss"
   ],

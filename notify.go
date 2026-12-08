@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-func notify(topic, message, priority string, tags []string) error {
+func notify(topic, message, priority, title string, tags []string) error {
 	url := "https://ntfy.sh/" + topic
 
 	req, err := http.NewRequest(http.MethodPost, url, strings.NewReader(message))
@@ -14,7 +14,7 @@ func notify(topic, message, priority string, tags []string) error {
 		return fmt.Errorf("creating notification: %w", err)
 	}
 
-	req.Header.Set("Title", "RSS Watch")
+	req.Header.Set("Title", title)
 	req.Header.Set("Priority", priority)
 	req.Header.Set("Tags", strings.Join(tags, ","))
 
