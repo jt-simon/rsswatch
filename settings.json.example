@@ -1,0 +1,14 @@
+{
+  "ntfyTopic": "example-ntfy-topic",
+  "feeds": [
+    "https://www.theguardian.com/us-news/rss"
+  ],
+  "rules": [
+    {
+      "name": "iPhone 30 Released",
+      "all": ["iPhone", "30"],
+      "any": ["released", "now available"],
+      "exclude": ["rumored"]
+    }
+  ]
+}

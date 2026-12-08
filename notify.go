@@ -1,0 +1,32 @@
+package main
+
+import (
+	"fmt"
+	"net/http"
+	"strings"
+)
+
+func notify(topic, message, priority string, tags []string) error {
+	url := "https://ntfy.sh/" + topic
+
+	req, err := http.NewRequest(http.MethodPost, url, strings.NewReader(message))
+	if err != nil {
+		return fmt.Errorf("creating notification: %w", err)
+	}
+
+	req.Header.Set("Title", "RSS Watch")
+	req.Header.Set("Priority", priority)
+	req.Header.Set("Tags", strings.Join(tags, ","))
+
+	resp, err := client.Do(req)
+	if err != nil {
+		return fmt.Errorf("sending notification: %w", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("sending notification: %s", resp.Status)
+	}
+
+	return nil
+}
